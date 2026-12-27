@@ -8,7 +8,7 @@
 <a href="https://vesperspeakers.github.io/install.html"><img src="media/guide.png" alt="How to install, with pictures" height="48"></a>
 </p>
 
-<p align="center"><a href="https://vesperspeakers.github.io">English · Українська · Русский</a></p>
+<p align="center"><a href="https://vesperspeakers.github.io">English · Українська</a></p>
 
 ## What it does
 
