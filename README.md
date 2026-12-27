@@ -5,7 +5,7 @@
 <p align="center">
 <a href="https://github.com/vesperspeakers/vesperspeakers.github.io/releases/latest/download/VesperSetup.exe"><img src="media/windows.png" alt="Download for Windows" height="48"></a>
 <a href="https://github.com/vesperspeakers/vesperspeakers.github.io/releases/latest/download/Vesper.apk"><img src="media/android.png" alt="Download for Android" height="48"></a>
-<a href="https://vesperspeakers.github.io"><img src="media/guide.png" alt="How to install, with pictures" height="48"></a>
+<a href="https://vesperspeakers.github.io/install.html"><img src="media/guide.png" alt="How to install, with pictures" height="48"></a>
 </p>
 
 <p align="center"><a href="https://vesperspeakers.github.io">English · Українська · Русский</a></p>
@@ -23,7 +23,7 @@
 | :---: | :---: | :---: |
 | <img src="media/step-1.jpg" alt="The phone offers to connect to the laptop" width="250"> | <img src="media/step-2.jpg" alt="The laptop asks whether to allow the phone" width="250"> | <img src="media/step-3.jpg" alt="Both phones are ready, the button says Turn on" width="250"> |
 
-You need the program on the laptop, the extension in Chrome and the app on each phone. The [guide](https://vesperspeakers.github.io) shows every step with pictures.
+You need the program on the laptop, the extension in Chrome and the app on each phone. The [guide](https://vesperspeakers.github.io/install.html) shows every step with pictures.
 
 The extension is waiting for review in the Chrome Web Store. Until then you load it from a folder, and the guide shows how.
 
