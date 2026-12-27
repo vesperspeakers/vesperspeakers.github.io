@@ -120,6 +120,9 @@ ol.steps li::before { content: counter(s); width: 26px; height: 26px; border-rad
   .sw { display: block; width: 46px; height: 26px; border-radius: 13px !important; background: #1a73e8; position: relative; } .sw::after { content: ''; position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
   .get { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; } .get a.main { margin: 0; } a.main.second { background: var(--glass-2); color: var(--ink); border: 1px solid var(--edge); } #foot a { color: inherit; }
   .path { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; } .path code { padding: 8px 12px; overflow-wrap: anywhere; }
+  #guide { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 22px; align-items: center; } #guide video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; background: #05080b; border: 1px solid var(--edge); }
+  #marks { display: grid; gap: 8px; margin-top: 14px; } #marks button { display: flex; justify-content: space-between; gap: 12px; text-align: left; min-height: 44px; padding: 8px 14px; font-size: 16px; } #marks i { font-style: normal; color: var(--soft); }
+  @media (max-width: 600px) { #guide { grid-template-columns: minmax(0, 1fr); } #guide video { max-width: 280px; margin: 0 auto; } }
   a.main { display: grid; place-content: center; border-radius: 14px; font-weight: 600; text-decoration: none; margin-bottom: 14px; }
 </style>
 </head>
@@ -131,6 +134,7 @@ ol.steps li::before { content: counter(s); width: 26px; height: 26px; border-rad
   <div id="get" class="get" hidden><a id="win" class="main"></a><a id="apk" class="main second"></a></div><p id="beta" class="soft" hidden></p>
   <section id="done" hidden style="border-color:var(--lit-edge);background:rgba(116,80,52,.64)"></section>
   <h2 id="how" hidden style="font-size:26px;margin:18px 0 0"></h2>
+  <section id="guide" hidden><video id="film" controls playsinline preload="none"></video><div><h2 id="guideT"></h2><p id="guideX" class="soft"></p><div id="marks"></div></div></section>
   <section><h2 id="needT"></h2><ul id="need"></ul></section>
   <div id="parts" style="display:grid;gap:18px"></div>
   <section><h2 id="fixT"></h2><ul id="fix"></ul></section>
@@ -358,7 +362,7 @@ function picture(name, lang, label) {
   const TEXT = {
     uk: {
       name: 'Українська', title: 'Як встановити Vesper', lead: 'Ноутбук показує фільм, а телефони ліворуч і праворуч грають звук. Налаштувати треба один раз, це хвилин десять.',
-      done: 'Програму вже встановлено й запущено. Далі плагін у Chrome.', site: 'Телефони стають колонками для ноутбука', siteX: 'Покладіть телефони ліворуч і праворуч від екрана, і фільм зазвучить об’ємно. Підійдуть і старі, що лежать у шухляді.', win: 'Завантажити для Windows', apk: 'Завантажити для Android', beta: 'Це бета. Безплатно, без реклами та реєстрації.', how: 'Як встановити', privacy: 'Конфіденційність', write: 'Написати нам',
+      done: 'Програму вже встановлено й запущено. Далі плагін у Chrome.', site: 'Телефони стають колонками для ноутбука', siteX: 'Покладіть телефони ліворуч і праворуч від екрана, і фільм зазвучить об’ємно. Підійдуть і старі, що лежать у шухляді.', win: 'Завантажити для Windows', apk: 'Завантажити для Android', beta: 'Це бета. Безплатно, без реклами та реєстрації.', how: 'Як встановити', guideT: 'Спершу подивіться', guideX: 'Увесь шлях за 79 секунд. Можна одразу перейти до потрібного кроку.', marks: ['Програма', 'Плагін у Chrome', 'Застосунок', 'Знайомство', 'Вмикаємо фільм'], privacy: 'Конфіденційність', write: 'Написати нам',
       needT: 'Що потрібно', need: ['Ноутбук із Windows 10 або 11 і браузером Chrome.', 'Один або два телефони з Android 8 чи новішим.', 'Усі пристрої в одній мережі Wi-Fi.'],
       parts: [
         ['1. Програма на ноутбуці', ['Завантажте <b>VesperSetup.exe</b> і відкрийте його. Якщо Chrome скаже, що такий файл завантажують рідко, виберіть «Зберегти».', 'Якщо Windows попередить про невідомого видавця, натисніть «Докладніше», а потім «Усе одно запустити».', 'У вікні Vesper натисніть <b>OK</b>. Програма встановиться й запуститься сама, її значок буде біля годинника.', 'Коли Windows запитає про доступ до мережі, позначте обидва види мереж і дозвольте.']],
@@ -372,7 +376,7 @@ function picture(name, lang, label) {
     },
     en: {
       name: 'English', title: 'How to install Vesper', lead: 'The laptop shows the movie, and phones to its left and right play the sound. You set it up once, in about ten minutes.',
-      done: 'The program is installed and running. Next comes the Chrome extension.', site: 'Your phones become speakers for your laptop', siteX: 'Put phones to the left and right of the screen, and the movie sounds spacious. Old ones from a drawer will do.', win: 'Download for Windows', apk: 'Download for Android', beta: 'This is a beta. Free, with no ads and no sign-up.', how: 'How to install', privacy: 'Privacy', write: 'Write to us',
+      done: 'The program is installed and running. Next comes the Chrome extension.', site: 'Your phones become speakers for your laptop', siteX: 'Put phones to the left and right of the screen, and the movie sounds spacious. Old ones from a drawer will do.', win: 'Download for Windows', apk: 'Download for Android', beta: 'This is a beta. Free, with no ads and no sign-up.', how: 'How to install', guideT: 'Watch it first', guideX: 'The whole way in 79 seconds. You can jump straight to the step you need.', marks: ['The program', 'The extension', 'The app', 'Say hello', 'Start the movie'], privacy: 'Privacy', write: 'Write to us',
       needT: 'What you need', need: ['A laptop with Windows 10 or 11 and the Chrome browser.', 'One or two phones with Android 8 or later.', 'All devices on the same Wi-Fi network.'],
       parts: [
         ['1. The program on the laptop', ['Download <b>VesperSetup.exe</b> and open it. If Chrome says the file isn&rsquo;t commonly downloaded, choose Keep.', 'If Windows warns about an unknown publisher, click More info, then Run anyway.', 'In the Vesper window press <b>OK</b>. The program installs and starts by itself; its icon appears next to the clock.', 'When Windows asks about network access, tick both kinds of network and allow it.']],
@@ -389,8 +393,12 @@ function picture(name, lang, label) {
   function show(lang) {
     const t = TEXT[lang];
     document.documentElement.lang = lang;
-    for (const k of ['title', 'lead', 'done', 'needT', 'fixT', 'win', 'apk', 'beta', 'how', 'privacy', 'write']) $(k).textContent = t[k];
+    for (const k of ['title', 'lead', 'done', 'needT', 'fixT', 'win', 'apk', 'beta', 'how', 'guideT', 'guideX', 'privacy', 'write']) $(k).textContent = t[k];
     $('home').href = './?lang=' + lang;
+    if (SITE) {
+      const film = $('film'); film.poster = 'media/guide-' + lang + '.jpg'; film.src = 'media/guide-' + lang + '.mp4'; film.setAttribute('aria-label', t.title);
+      $('marks').replaceChildren(...t.marks.map((x, n) => { const at = [8, 20.5, 35.5, 49, 58.5][n], b = make('button', '<span>' + (n + 1) + '. ' + x + '</span><i>0:' + String(Math.floor(at)).padStart(2, '0') + '</i>'); b.onclick = () => { film.currentTime = at + .1; film.play(); }; return b; }));
+    }
     $('need').replaceChildren(...t.need.map(x => make('li', x)));
     $('fix').replaceChildren(...t.fix.map(([a, b]) => make('li', '<b>' + a + '</b><span class="soft">' + b + '</span>')));
     $('parts').replaceChildren(...t.parts.map(([head, steps], part) => {
@@ -414,7 +422,7 @@ function picture(name, lang, label) {
   }
   for (const k in TEXT) { const b = make('button', TEXT[k].name); b.dataset.lang = k; b.onclick = () => show(k); $('langs').append(b); }
   $('done').hidden = !DIR;
-  for (const k of ['home', 'get', 'beta', 'foot']) $(k).hidden = !SITE;
+  for (const k of ['home', 'get', 'beta', 'guide', 'foot']) $(k).hidden = !SITE;
   $('win').href = SITE + 'VesperSetup.exe'; $('apk').href = SITE + 'Vesper.apk';
   if (/Android/i.test(navigator.userAgent)) $('get').prepend($('apk')); // what is useful here comes first
   showRoom($('room'), 'on', 'on', true);
