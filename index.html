@@ -40,12 +40,13 @@
   .need { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; } .need ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; } .need li { padding-left: 28px; position: relative; color: #e4dcd2; } .need li::before { content: ''; position: absolute; left: 0; top: .5em; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); } .need li.no::before { background: none; border: 2px solid var(--soft); }
   details { border-top: 1px solid var(--edge); } details:last-child { border-bottom: 1px solid var(--edge); } summary { cursor: pointer; padding: 20px 40px 20px 0; font-weight: 700; font-size: 20px; list-style: none; position: relative; } summary::-webkit-details-marker { display: none; } summary::after { content: '+'; position: absolute; right: 6px; top: 14px; font-size: 28px; font-weight: 400; color: var(--gold); } details[open] summary::after { content: '–'; } details p { padding: 0 40px 22px 0; color: var(--soft); max-width: 46em; }
   .last { text-align: center; background: radial-gradient(ellipse at 50% 120%, rgba(200, 110, 40, .34), transparent 62%); } .last .btns { justify-content: center; margin-top: 32px; }
+  .join { display: grid; grid-template-columns: 1fr auto; gap: 20px 48px; align-items: center; background: linear-gradient(120deg, #2a1c12, #181213 70%); border: 1px solid rgba(255, 201, 138, .45); border-radius: 30px; padding: 42px 44px; } .join h2 { font-size: clamp(28px, 3.4vw, 44px); } .join p { margin-top: 14px; color: #e4dcd2; max-width: 40em; } .join .small { margin-top: 10px; color: var(--soft); } .btn.gold { background: var(--gold); color: #241507; } .btn.gold:hover { background: #ffd7a8; } .note-link { display: inline-block; margin-top: 16px; font-weight: 700; font-size: 17px; }
   footer { border-top: 1px solid var(--edge); padding: 28px 0 44px; font-size: 15.5px; } footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 26px; } footer a { color: var(--soft); text-decoration: none; padding: 6px 0; } footer a:hover { color: var(--gold); }
 
   @media (max-width: 1000px) {
     nav > a { display: none; } .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; } .scene { position: relative; inset: auto; z-index: 0; height: 74vw; min-height: 300px; max-height: 480px; order: 0; } .scene::after { background: linear-gradient(to bottom, rgba(10, 8, 10, .6), transparent 26%, transparent 78%, var(--bg)); } .hero { background: var(--bg); }
     .words { order: 1; max-width: none; padding: 22px 0 28px; } .on { left: 50%; bottom: 9%; min-height: 60px; padding: 0 34px; font-size: 21px; } .hush { left: 50%; top: 23%; } .words p.lead { font-size: 19px; margin: 16px 0 24px; } .btn { width: 100%; }
-    section { padding: 56px 0; } .steps, .need { grid-template-columns: 1fr; } .film { grid-template-columns: 1fr; gap: 36px; } .film video { max-width: 340px; margin: 0 auto; }
+    section { padding: 56px 0; } .steps, .need, .join { grid-template-columns: 1fr; } .join { padding: 30px 24px; } .film { grid-template-columns: 1fr; gap: 36px; } .film video { max-width: 340px; margin: 0 auto; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .on::before { animation: none; opacity: .6; } }
 </style>
@@ -53,7 +54,7 @@
 <body>
 <header><div class="wrap">
   <a class="logo" href="./"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="23" fill="#2f6f7e"/><rect x="31.500" y="31.500" width="37" height="31" rx="5" fill="#fbfcfc"/><rect x="12.500" y="25" width="12.500" height="50" rx="5.500" fill="#ecc394"/><rect x="75" y="25" width="12.500" height="50" rx="5.500" fill="#ecc394"/></svg>Vesper</a>
-  <nav><a href="#how" data-t="navHow"></a><a data-guide data-t="guide"></a><div class="langs" id="langs"></div></nav>
+  <nav><a href="#how" data-t="navHow"></a><a href="#beta" data-t="joinNav"></a><a data-guide data-t="guide"></a><div class="langs" id="langs"></div></nav>
 </div></header>
 
 <main>
@@ -61,7 +62,7 @@
   <div class="scene"><video id="hero" src="media/hero.mp4" poster="media/quiet.jpg" preload="metadata" playsinline></video><p class="hush" id="hush" aria-live="polite"></p><button class="on" id="on" data-t="on"></button></div>
   <div class="wrap"><div class="words">
     <h1 data-t="title"></h1><p class="lead" data-t="lead"></p>
-    <div class="btns" id="cta"></div><ol class="quick" id="quick" hidden></ol><p class="small" id="note"></p>
+    <div class="btns" id="cta"></div><ol class="quick" id="quick" hidden></ol><p class="small" id="note"></p><a class="note-link" href="#beta" data-t="joinLink"></a>
   </div></div>
 </div>
 
@@ -73,6 +74,8 @@
 </div></section>
 
 <section><div class="wrap need"><div class="card"><h3 data-t="needT"></h3><ul id="need"></ul></div><div class="card"><h3 data-t="safeT"></h3><ul id="safe"></ul></div></div></section>
+
+<section id="beta" style="padding-top:0"><div class="wrap"><div class="join"><div><h2 data-t="joinT"></h2><p data-t="joinX"></p><p class="small"><span data-t="joinMail"></span> <a href="mailto:vesperspeakers@gmail.com">vesperspeakers@gmail.com</a></p></div><a class="btn gold" id="join" data-t="join"></a></div></div></section>
 
 <section style="padding-top:0"><div class="wrap"><h2 data-t="faqT" style="margin-bottom:28px"></h2><div id="faq"></div></div></section>
 
@@ -90,6 +93,7 @@ const TEXT = {
     filmT: 'Щоб більше не перепитувати', list: [['Справжнє стерео', 'Лівий телефон грає лівий бік фільму, правий телефон правий, а ноутбук середину.'], ['Усе звучить разом', 'Телефони чують один одного мікрофонами й вирівнюють звук, а картинка чекає на нього.'], ['Голоси з екрана', 'Сидите збоку? Діалоги все одно лунатимуть від екрана, а не з найближчого телефона.'], ['Третій телефон', 'Може грати голоси посередині або додавати об’єму позаду вас.']],
     needT: 'Що потрібно', need: ['Ноутбук із Windows 10 або 11 і Chrome', 'Один або кілька телефонів з Android 8 чи новішим', 'Спільний Wi-Fi або роздача з телефона', '!Для iPhone поки що немає'], safeT: 'Звук лишається вдома', safe: ['Іде з ноутбука одразу на ваші телефони', 'Не записується й не потрапляє в інтернет', 'Мікрофон потрібен лише для налаштування', 'Без облікового запису й реклами'],
     faqT: 'Питання', faq: [['Чому Windows попереджає про невідомого видавця?', 'Програма ще не має платного цифрового підпису. Натисніть «Докладніше», а потім «Усе одно запустити». Контрольна сума файла є на сторінці релізу в GitHub.'], ['Звук зникає або чути відлуння. Що робити?', 'Найчастіше перевантажений Wi-Fi. Роздайте Wi-Fi з одного з телефонів, підключіть до нього ноутбук і другий телефон, а потім натисніть «Синхронізувати».'], ['Чи працює з Netflix?', 'Звук грає, але картинка поспішає приблизно на півтори секунди: такі сайти не дають її притримати. На звичайних сайтах усе йде разом.'], ['Чи буде версія для iPhone?', 'Хочемо зробити, але дати ще немає.'], ['Скільки це коштує?', 'Зараз нічого: це безплатна бета. Якщо щось не працює, напишіть нам, так ви дуже допоможете.']],
+    joinNav: 'Бета-тест', joinLink: 'Стати бета-тестером →', joinT: 'Станьте бета-тестером', joinX: 'Щоб відкрити Vesper для всіх у Google Play, нам потрібні 12 людей, які користуватимуться ним два тижні. Потрібен телефон з Android 8 чи новішим. Нові версії отримаєте першими.', join: 'Стати бета-тестером', joinMail: 'Напишіть з пошти, якою входите в Google Play. Щойно тест відкриється, надішлемо посилання:', joinS: 'Хочу тестувати Vesper', joinB: 'Привіт! Хочу стати бета-тестером Vesper.\n\nМій телефон: \nЧи є ноутбук із Windows: ',
     endT: 'Ваші колонки вже лежать у шухляді', privacy: 'Конфіденційність' },
   en: { name: 'ENG', doc: 'Vesper: old phones become speakers', navHow: 'How it works', guide: 'How to install', on: 'Turn on', again: 'Again', quiet: 'What did he say?', loud: 'He said “I love you”',
     title: 'Old phones become speakers', lead: 'Put them on both sides of a quiet laptop, press one button, and the movie sounds spacious.', win: 'Download for Windows', apk: 'Download for Android', share: 'Send yourself the link', copied: 'Link copied', beta: 'Free beta. No ads, no account.', other: 'Vesper runs on a Windows laptop and Android phones. Open this page on one of them.',
@@ -98,6 +102,7 @@ const TEXT = {
     filmT: 'No more “what did he say?”', list: [['Real stereo', 'The left phone plays the left side of the movie, the right phone the right side, the laptop the middle.'], ['Everything in step', 'The phones hear each other through their microphones and line up the sound, and the picture waits for it.'], ['Voices from the screen', 'Sitting to the side? Dialogue still comes from the screen and not from the nearest phone.'], ['A third phone', 'It can play voices in the middle or fill in the sound behind you.']],
     needT: 'What you need', need: ['A laptop with Windows 10 or 11 and Chrome', 'One or more phones with Android 8 or later', 'The same Wi-Fi, or a hotspot from a phone', '!No iPhone version yet'], safeT: 'The sound stays at home', safe: ['Goes straight from the laptop to your phones', 'Is not recorded and never reaches the internet', 'The microphone is only used for tuning', 'No account and no ads'],
     faqT: 'Questions', faq: [['Why does Windows warn about an unknown publisher?', 'The program has no paid digital signature yet. Click More info, then Run anyway. The checksum of the file is on the release page on GitHub.'], ['The sound drops out or echoes. What can I do?', 'Usually the Wi-Fi is overloaded. Share a hotspot from one of the phones, connect the laptop and the other phone to it, then press Sync.'], ['Does it work with Netflix?', 'The sound plays, but the picture runs about a second and a half early: such sites do not let it be held back. On ordinary sites everything is in step.'], ['Will there be an iPhone version?', 'We want to make one, but there is no date yet.'], ['How much does it cost?', 'Nothing now: it is a free beta. If something does not work, write to us, that helps a lot.']],
+    joinNav: 'Beta test', joinLink: 'Become a beta tester →', joinT: 'Become a beta tester', joinX: 'To open Vesper to everyone on Google Play, we need 12 people who will use it for two weeks. You need a phone with Android 8 or later. You get new versions first.', join: 'Become a beta tester', joinMail: 'Write from the address you use for Google Play. We will send you the link as soon as the test opens:', joinS: 'I want to test Vesper', joinB: 'Hi! I want to become a beta tester of Vesper.\n\nMy phone: \nDo I have a Windows laptop: ',
     endT: 'Your speakers are already in a drawer', privacy: 'Privacy' },
 };
 const $ = id => document.getElementById(id), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
@@ -120,6 +125,10 @@ function show(l) {
   for (const k of ['need', 'safe']) $(k).replaceChildren(...t[k].map(x => el('li', x[0] === '!' ? 'no' : '', x.replace(/^!/, ''))));
   $('faq').replaceChildren(...t.faq.map(([a, b]) => { const d = el('details'); d.append(el('summary', '', a), el('p', '', b)); return d; }));
   $('film').src = `media/vesper-${l}.mp4`; $('film').poster = `media/cover-${l}.jpg`; hush();
+  // A tester has a Google account anyway: on a computer the letter opens in Gmail, on a phone in its mail app.
+  const letter = [encodeURIComponent(t.joinS), encodeURIComponent(t.joinB)], phone = /Android|iPhone|iPad|Mobile/i.test(UA);
+  $('join').href = phone ? `mailto:vesperspeakers@gmail.com?subject=${letter[0]}&body=${letter[1]}` : `https://mail.google.com/mail/?view=cm&fs=1&to=vesperspeakers@gmail.com&su=${letter[0]}&body=${letter[1]}`;
+  if (!phone) { $('join').target = '_blank'; $('join').rel = 'noopener'; }
   if (played) $('on').textContent = t.again;
   for (const b of $('langs').children) b.setAttribute('aria-pressed', String(b.dataset.lang === l));
 }
