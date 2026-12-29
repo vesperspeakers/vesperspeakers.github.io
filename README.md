@@ -25,7 +25,7 @@
 
 You need the program on the laptop, the extension in Chrome and the app on each phone. The [guide](https://vesperspeakers.github.io/install.html) shows every step with pictures.
 
-The extension is waiting for review in the Chrome Web Store. Until then you load it from a folder, and the guide shows how.
+The extension is in the [Chrome Web Store](https://chromewebstore.google.com/detail/hllhkflelpiaanjceiobihdkoagonkch): one click, no folders.
 
 ## What you need
 
