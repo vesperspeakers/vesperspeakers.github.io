@@ -1,6 +1,10 @@
+# Vesper: use your phones as speakers for your laptop or PC
+
+Vesper turns Android phones into wireless PC speakers over Wi-Fi. Two phones give real left and right stereo, they tune themselves to play in step, and the video in Chrome waits for the sound. Free, for Windows and Android.
+
 <p align="center"><a href="https://vesperspeakers.github.io"><img src="media/banner.jpg" alt="Vesper: old phones become speakers" width="100%"></a></p>
 
-<p align="center"><b>“What did he say?”</b> Your laptop is at full volume and you still can’t hear the movie.<br>Put a phone on each side of it, press one button, and the phones play the sound.</p>
+<p align="center"><b>“What did he say?”</b> Your laptop is at full volume and you still can’t hear the movie.<br>Use your phones as speakers: put one on each side of it, press one button, and they play the sound over Wi-Fi.</p>
 
 <p align="center">
 <a href="https://github.com/vesperspeakers/vesperspeakers.github.io/releases/latest/download/VesperSetup.exe"><img src="media/windows.png" alt="Download for Windows" height="48"></a>
@@ -15,7 +19,8 @@
 - **Real stereo.** The left phone plays the left side of the movie, the right phone the right side, the laptop the middle.
 - **In step.** The phones chirp, listen to each other and tune themselves. The video waits for the sound.
 - **Voices from the screen.** If you sit to the side, dialogue still comes from the screen and not from the nearest phone.
-- **A third phone.** It can play voices in the middle or fill in the sound behind you.
+- **Phones all around you.** Drag each phone on the map to where it lies: at the screen, next to you or behind you. Every place plays its own part of the sound.
+- **Signal of every phone.** You see which phone has a weak signal or has lost the connection, and its place waits for it.
 
 ## How to start
 
@@ -33,7 +38,7 @@ The extension is in the [Chrome Web Store](https://chromewebstore.google.com/det
 - One or more phones with Android 8 or later
 - Everything on the same Wi-Fi, or on a hotspot from one of the phones
 
-There is no iPhone version yet.
+Vesper plays the sound of a Chrome tab, not of the whole computer. There is no iPhone version and no USB connection yet.
 
 ## Privacy
 
